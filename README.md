@@ -57,5 +57,43 @@ Aplikacja będzie udostępniać wszystkie zaimplementowane funkcje poprzez zdaln
 - **Wejście:** struktura scenariusza przesyłana w formacie **JSON** (słowniki i listy odzwierciedlające strukturę scenariusza), transformowana następnie do modelu obiektowego aplikacji.
 - **Wyjście:** wyniki analizy i operacji zwracane w formacie **JSON**.
 
-> Szczegółowa specyfikacja schematu JSON oraz lista endpointów zostaną uzupełnione po implementacji modelu obiektowego i API.
+### Endpoint
 
+`POST http://localhost:8080/api/scenario/analyze` (nagłówek `Content-Type: application/json`)
+
+### Wejście
+
+```json
+{
+  "title": "Dodanie książki",
+  "actors": ["Bibliotekarz"],
+  "systemActor": "System",
+  "steps": [
+    {"text": "Bibliotekarz wybiera opcję dodania nowej pozycji książkowej"},
+    {"text": "IF: Bibliotekarz pragnie dodać egzemplarze książki", "subSteps": [
+      {"text": "Bibliotekarz wybiera opcję definiowania egzemplarzy"}
+    ]}
+  ]
+}
+```
+
+Pole `subSteps` jest opcjonalne. Pełny przykład z tego README: `demo/book.json`.
+
+### Wyjście
+
+```json
+{
+  "stepCount": 13,
+  "keywordStepCount": 2,
+  "numberedScenario": "1. Bibliotekarz wybiera opcję...\n2. ...\n4.1. ..."
+}
+```
+
+Liczby dotyczą pełnego przykładu z `demo/book.json`. Niepoprawny JSON zwraca błąd `400 Bad Request`.
+
+### Uruchomienie
+
+```
+mvn clean package
+java -jar target/scenario-quality-checker-0.1.0.jar
+```
